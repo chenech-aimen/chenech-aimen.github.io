@@ -39,7 +39,6 @@ h2{font-weight:800;font-size:clamp(30px,4.6vw,52px);letter-spacing:-.025em;line-
 .feature button{width:100%}
 .feature .txt h3{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
 .feature .txt p{color:var(--muted)}
-.badge{display:inline-block;margin-bottom:18px;padding:5px 13px;border:1px solid var(--buoy);color:var(--buoy);border-radius:999px;font-size:14px}
 
 /* Gallery */
 .cols{columns:3 320px;column-gap:28px;margin-top:34px}
@@ -83,7 +82,7 @@ footer{max-width:1240px;margin:90px auto 0;padding:30px 28px 50px;border-top:1px
 </header>
 
 <section id="best">
-  <h2>Best map of the day</h2>
+  <h2>Featured map</h2>
   <div class="feature" id="feature"></div>
 </section>
 
@@ -137,7 +136,6 @@ const label = m => m[2] ? m[1] + " " + m[2] : m[1];
   $("feature").innerHTML =
     `<button data-i="${FEATURED}" aria-label="Open ${label(m)}"><img class="m" src="${src(m)}" alt="${label(m)}" decoding="async"></button>
      <div class="txt">
-       <span class="badge">Picked by QGIS User Group Algeria</span>
        <h3>${label(m)}</h3>
        <p>${m[3]}</p>
      </div>`;
