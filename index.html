@@ -1,37 +1,89 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>30DayMapChallenge 2026</title>
-  <style>
-    body { font-family: Arial; max-width: 900px; margin: auto; padding: 20px; }
-    img { width: 100%; border-radius: 8px; }
-    .map { margin-bottom: 40px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#30DayMapChallenge 2026</title>
+<style>
+  :root { --bg:#0b0f17; --card:#141b27; --text:#e8edf5; --muted:#8b98ad; --accent:#4cc9f0; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Segoe UI',Helvetica,Arial,sans-serif; line-height:1.5; }
+  header { text-align:center; padding:90px 20px 60px;
+    background:radial-gradient(ellipse at top, #16314d 0%, var(--bg) 70%); }
+  header .tag { color:var(--accent); letter-spacing:4px; font-size:13px; text-transform:uppercase; }
+  header h1 { font-size:clamp(32px,6vw,60px); margin:14px 0; font-weight:700; }
+  header p { color:var(--muted); max-width:560px; margin:auto; }
+  .stats { display:flex; justify-content:center; gap:40px; margin-top:34px; }
+  .stats div { font-size:13px; color:var(--muted); }
+  .stats b { display:block; font-size:28px; color:var(--text); }
+  main { max-width:1200px; margin:auto; padding:20px 20px 80px;
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:24px; }
+  .card { background:var(--card); border-radius:14px; overflow:hidden; cursor:pointer;
+    border:1px solid #1f2a3b; transition:transform .25s, box-shadow .25s; }
+  .card:hover { transform:translateY(-6px); box-shadow:0 14px 40px rgba(76,201,240,.15); }
+  .card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
+  .card .info { padding:14px 18px; display:flex; justify-content:space-between; align-items:center; }
+  .card .day { color:var(--accent); font-weight:700; font-size:13px; letter-spacing:1px; }
+  .card .name { font-size:15px; }
+  #lightbox { position:fixed; inset:0; background:rgba(5,8,13,.95); display:none;
+    align-items:center; justify-content:center; z-index:10; cursor:zoom-out; padding:20px; }
+  #lightbox img { max-width:100%; max-height:100%; border-radius:8px; }
+  footer { text-align:center; color:var(--muted); font-size:13px; padding:30px; border-top:1px solid #1f2a3b; }
+</style>
 </head>
 <body>
-  <h1>#30DayMapChallenge 2026</h1>
-  <p>My maps from the challenge. Made with QGIS.</p>
 
-  <div class="map"><h2>Day 1: Points</h2><img src="Day%201%20Points.png" loading="lazy"></div>
-  <div class="map"><h2>Day 2</h2><img src="Day%202.png" loading="lazy"></div>
-  <div class="map"><h2>Day 4: Clusters</h2><img src="Day%204%20Clusters.png" loading="lazy"></div>
-  <div class="map"><h2>Day 5</h2><img src="day%205.png" loading="lazy"></div>
-  <div class="map"><h2>Day 6</h2><img src="day%206.png" loading="lazy"></div>
-  <div class="map"><h2>Day 8</h2><img src="day%208.png" loading="lazy"></div>
-  <div class="map"><h2>Day 9</h2><img src="day%209.png" loading="lazy"></div>
-  <div class="map"><h2>Day 11</h2><img src="day%2011.png" loading="lazy"></div>
-  <div class="map"><h2>Day 12: Power</h2><img src="day%2012.png" loading="lazy"></div>
-  <div class="map"><h2>Day 13</h2><img src="day%2013.png" loading="lazy"></div>
-  <div class="map"><h2>Day 14</h2><img src="day%2014.png" loading="lazy"></div>
-  <div class="map"><h2>Day 15</h2><img src="day%2015.png" loading="lazy"></div>
-  <div class="map"><h2>Day 17</h2><img src="day%2017.png" loading="lazy"></div>
-  <div class="map"><h2>Day 19</h2><img src="day%2019.png" loading="lazy"></div>
-  <div class="map"><h2>Day 20</h2><img src="day%2020.png" loading="lazy"></div>
-  <div class="map"><h2>Day 22</h2><img src="Day22%20%282%29.png" loading="lazy"></div>
-  <div class="map"><h2>Day 23</h2><img src="Day23%20%282%29.png" loading="lazy"></div>
-  <div class="map"><h2>Day 28</h2><img src="day28%20%282%29.png" loading="lazy"></div>
-  <div class="map"><h2>Day 29: Raster</h2><img src="day%2029.png" loading="lazy"></div>
+<header>
+  <div class="tag">Map Portfolio</div>
+  <h1>#30DayMapChallenge 2026</h1>
+  <p>A month of maps exploring water, networks, terrain and Algeria. Made with QGIS.</p>
+  <div class="stats">
+    <div><b>19</b>Maps</div>
+    <div><b>QGIS</b>Main tool</div>
+    <div><b>Nov 2026</b>Challenge</div>
+  </div>
+</header>
+
+<main id="gallery"></main>
+
+<div id="lightbox"><img id="big"></div>
+
+<footer>Made with QGIS · #30DayMapChallenge 2026</footer>
+
+<script>
+const maps = [
+  ["Day 1 Points.png","Day 1","Points"],
+  ["Day 2.png","Day 2","Lines"],
+  ["Day 4 Clusters.png","Day 4","Clusters"],
+  ["day 5.png","Day 5",""],
+  ["day 6.png","Day 6",""],
+  ["day 8.png","Day 8",""],
+  ["day 9.png","Day 9",""],
+  ["day 11.png","Day 11",""],
+  ["day 12.png","Day 12","Power"],
+  ["day 13.png","Day 13",""],
+  ["day 14.png","Day 14",""],
+  ["day 15.png","Day 15",""],
+  ["day 17.png","Day 17",""],
+  ["day 19.png","Day 19",""],
+  ["day 20.png","Day 20",""],
+  ["Day22 (2).png","Day 22",""],
+  ["Day23 (2).png","Day 23",""],
+  ["day28 (2).png","Day 28",""],
+  ["day 29.png","Day 29","Raster"]
+];
+const g = document.getElementById('gallery');
+maps.forEach(([file, day, name]) => {
+  const src = encodeURI(file);
+  const c = document.createElement('div');
+  c.className = 'card';
+  c.innerHTML = `<img src="${src}" loading="lazy" alt="${day}">
+    <div class="info"><span class="day">${day.toUpperCase()}</span><span class="name">${name}</span></div>`;
+  c.onclick = () => { document.getElementById('big').src = src;
+    document.getElementById('lightbox').style.display = 'flex'; };
+  g.appendChild(c);
+});
+document.getElementById('lightbox').onclick = e => e.currentTarget.style.display = 'none';
+</script>
 </body>
 </html>
